@@ -68,17 +68,17 @@ Include the current facts the executor needs to understand the task.
 - Assigned block/steps and allowed files; stop at this boundary. For a small
   coherent plan, assign all steps as one block. Otherwise list blocks and
   dependencies; each independent block receives a fresh executor.
-- Profile: `agent_foreman_executor`; model: `gpt-6-luna`; reasoning: `max`.
+- Profile: `agent_foreman_executor`.
 - Canonical full-plan path and relevant source/convention references.
 
 ## Commands you will need
 
-| Purpose   | Command                  | Expected on success |
-|-----------|--------------------------|---------------------|
-| Install   | `pnpm install`           | exit 0              |
-| Typecheck | `pnpm typecheck`         | exit 0, no errors   |
-| Tests     | `pnpm test -- <filter>`  | all pass            |
-| Lint      | `pnpm lint`              | exit 0              |
+| Purpose   | Project command         | Expected on success |
+|-----------|-------------------------|---------------------|
+| Install   | `<install command>`     | <expected result>   |
+| Typecheck | `<typecheck command>`   | <expected result>   |
+| Tests     | `<test command>`        | <expected result>   |
+| Lint      | `<lint command>`        | <expected result>   |
 
 (Exact commands from this repo — verified during recon, not guessed. Include
 an install command only when the approved assignment explicitly requires it.)
@@ -162,8 +162,8 @@ blocks and returns ordinary corrections as one actionable list.
 
 Machine-checkable. ALL must hold:
 
-- [ ] `pnpm typecheck` exits 0
-- [ ] `pnpm test` exits 0; new tests for <X> exist and pass
+- [ ] Required type checks produce the expected result with `<typecheck command>`
+- [ ] Required tests pass with `<test command>`, including any planned new tests
 - [ ] `rg -n "<old pattern>" src/` returns no matches
 - [ ] Executor changes stay in scope; protected pre-existing changes remain intact
 - [ ] All assigned blocks reviewed and accepted; required final checks pass

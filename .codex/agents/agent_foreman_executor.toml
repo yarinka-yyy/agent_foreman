@@ -1,5 +1,5 @@
 name = "agent_foreman_executor"
-description = "Implements the assigned connected block of an active Agent Foreman plan on Luna Max."
+description = "Implements the assigned connected block of an active Agent Foreman plan."
 model = "gpt-6-luna"
 model_reasoning_effort = "max"
 developer_instructions = """

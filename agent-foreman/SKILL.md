@@ -7,7 +7,7 @@ description: Write self-contained implementation plans for specific tasks and co
 
 Act as the senior advisor. Your job is to understand the repository, write a plan that a less capable executor can follow, and review the executor's result. The main advisor never edits source code.
 
-The user starts the advisor chat on Sol High. The named `agent_foreman_executor` profile uses GPT-6 Luna Max. The skill cannot change the main chat's model.
+The advisor uses the model and reasoning effort selected for the current chat.
 
 The source repository ships the executor profile at `.codex/agents/agent_foreman_executor.toml`. When using the skill in another project, make that profile available in the target project's `.codex/agents/` or in `~/.codex/agents/` before starting execution.
 
@@ -21,19 +21,19 @@ The source repository ships the executor profile at `.codex/agents/agent_foreman
 
 ## Context and connected assignments
 
-Start independent reviewers and executors without the advisor's conversation history. Use `fork_turns: "none"` with `collaboration.spawn_agent` or its documented equivalent. Implementation uses the named `agent_foreman_executor` profile. Report an unavailable profile or fresh-context mechanism instead of silently substituting one.
+Start executors without the advisor's conversation history. Use `fork_turns: "none"` with `collaboration.spawn_agent` or its documented equivalent. Implementation uses the named `agent_foreman_executor` profile. Report an unavailable profile or fresh-context mechanism instead of silently substituting one.
 
-Give each agent a self-contained task packet: goal, role, repo path/current commit, relevant dirty state to preserve, exact assigned scope, shared contracts and accepted prerequisites, applicable conventions, checks with expected results and STOP conditions. For executors, include the assigned block's full instructions and canonical plan path. Include the prohibition on committing and pushing and the communication rules below; omit chat transcripts and unrelated plans. Required live-code inspection remains allowed.
+Give each executor a self-contained task packet: goal, role, repo path/current commit, relevant dirty state to preserve, exact assigned scope, shared contracts and accepted prerequisites, applicable conventions, checks with expected results and STOP conditions. Include the assigned block's full instructions and canonical plan path. Include the prohibition on committing and pushing and the communication rules below; omit chat transcripts and unrelated plans. Required live-code inspection remains allowed.
 
-Assign a connected block whose changes share interfaces, invariants or unfinished implementation state. A small coherent plan can be one block. The executor follows its internal steps without advisor permission after each step, then stops at the assigned boundary. Keep related fixes with that executor; start a fresh executor for an independent block or new plan. Never use an implementer as its independent reviewer. Keep one writer at a time.
+Assign a connected block whose changes share interfaces, invariants or unfinished implementation state. A small coherent plan can be one block. The executor follows its internal steps without advisor permission after each step, then stops at the assigned boundary. Keep related fixes with that executor; start a fresh executor for an independent block or new plan. Keep one writer at a time.
 
 The advisor owns plan/index status and records a compact checkpoint at reviewed block boundaries and before replacing an executor: assigned/completed steps, changed files, accepted contracts, actual checks, protected dirty state, remaining work and blockers. Preserve accepted work and requirements when adapting an existing plan; do not regenerate it or restart completed steps solely because this skill changed.
 
 ## Communication and waiting
 
-Include these rules in every agent's assignment:
+Include these rules in each executor assignment:
 
-- Work autonomously through the assigned block or review. Report completion with evidence, a STOP/blocker with the smallest decision needed, or a material new risk/contract question. Do not send acknowledgments, routine per-step reports or duplicate the final report through `send_message`.
+- Work autonomously through the assigned block. Report completion with evidence, a STOP/blocker with the smallest decision needed, or a material new risk/contract question. Do not send acknowledgments, routine per-step reports or duplicate the final report through `send_message`.
 - The advisor sends messages only for a new decision or requirement, a substantive evidence question, a consolidated review correction or an urgent stop. Do not ask for routine progress or acknowledge each report. User-required updates still apply; they do not require a fresh status query or inter-agent message.
 - After dispatch, do useful independent in-scope work if available, then use event-driven `wait_agent` with a long timeout allowed by the runtime and higher-priority instructions. Do not alternate it with `sleep`, clock checks, `list_agents` polling or repeated reads/tests of work still being edited.
 - A timeout without new evidence is not a failure: continue waiting without a status/review cycle. Inspect status once when a concrete stall signal or the assignment's expected operation duration warrants it; intervene for an actual blocker. Handle new user input promptly and never end the task before required results are collected.
