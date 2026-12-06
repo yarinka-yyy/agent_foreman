@@ -1,6 +1,6 @@
 interface:
   display_name: "Agent Foreman"
-  short_description: "Audit, plan, then execute via a named agent"
-  default_prompt: "Use $agent-foreman to audit this project and write an implementation plan."
+  short_description: "Plan changes and verify work by a named executor"
+  default_prompt: "Use $agent-foreman to plan the change I describe or carry out the approved plan I ask you to implement."
 policy:
   allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 # Handoff Plan Template
 
-Every plan is written for an executor model that has **zero context**: it has not seen the advisor session, the audit, the other plans, or any prior conversation. It may be a smaller/cheaper model. Assume it is competent at following explicit instructions and weak at filling gaps, recovering from ambiguity, or knowing when to stop.
+Write each plan for an executor that starts with **zero context** about the advisor session, other plans, or prior conversations. It may be a smaller or cheaper model. Assume it can follow explicit instructions and may struggle to fill gaps, resolve ambiguity, or know when to stop.
 
 Three properties make a plan executable by a weaker model:
 
@@ -46,7 +46,7 @@ intent is what lets a correct judgment call happen when a detail is off.
 
 ## Current state
 
-The facts the executor needs, inlined — never "as discussed" or "see audit":
+Include the current facts the executor needs to understand the task.
 
 - The relevant files, each with one line on its role:
   - `src/orders/api.ts` — order-list endpoint; contains the N+1 (lines 130–160)
@@ -228,15 +228,12 @@ their assignment and STOP conditions; they do not change status.
 
 Status values: TODO | ACTIVE | DONE | BLOCKED | STALE.
 Record a one-line reason for BLOCKED or STALE. Preserve completed history.
-Keep one plan ACTIVE unless the user explicitly selected batch execution.
+Start new plans at TODO. Keep at most one plan ACTIVE, selected by the user.
+Start execution on the user's explicit request. Leave other plans pending until selected.
 
 ## Dependency notes
 
 - 002 requires 001 because <reason>.
-
-## Findings considered and rejected
-
-- <finding>: not worth doing because <one line>. (So nobody re-audits it.)
 ```
 
 ## Quality bar — check before finishing each plan
