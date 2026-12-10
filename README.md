@@ -6,6 +6,11 @@ Agent Foreman is a Codex skill that helps you use less of your most capable mode
 
 The lead agent uses the model you picked for the chat. The included [executor profile](.codex/agents/agent_foreman_executor.toml) uses **GPT-6 Luna**. We recommend **extra high** reasoning effort for subagents.
 
+## Install from GitHub
+
+1. **Install the skill.** In Codex, ask `$skill-installer` to install the [`agent-foreman/` folder from GitHub](https://github.com/yarinka-yyy/agent_foreman/tree/main/agent-foreman) into `~/.agents/skills/`.
+2. **Install the executor profile.** Download [`agent_foreman_executor.toml`](.codex/agents/agent_foreman_executor.toml) and save it in `~/.codex/agents/` for all projects, or in `.codex/agents/` in the project where you'll use the skill.
+
 ## How it works
 
 1. Invoke `$agent-foreman` and describe what you want to build. For example, `Build an expense tracker app`.

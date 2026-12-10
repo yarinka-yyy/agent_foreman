@@ -6,6 +6,11 @@
 
 Главный агент работает на модели, которую вы выбрали в чате. В [профиле исполнителя](.codex/agents/agent_foreman_executor.toml) используется **GPT-6 Luna**. Для субагентов рекомендуем уровень рассуждений **extra high**.
 
+## Установка из GitHub
+
+1. **Установите скилл.** В Codex попросите `$skill-installer` установить [папку `agent-foreman/` из GitHub](https://github.com/yarinka-yyy/agent_foreman/tree/main/agent-foreman) в `~/.agents/skills/`.
+2. **Установите профиль исполнителя.** Скачайте [`agent_foreman_executor.toml`](.codex/agents/agent_foreman_executor.toml) и сохраните его в `~/.codex/agents/` для всех проектов или в `.codex/agents/` того проекта, в котором будете использовать скилл.
+
 ## Как это работает
 
 1. Вызовите `$agent-foreman` и опишите задачу. Например, `Собери приложение для учёта расходов`.

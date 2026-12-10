@@ -6,6 +6,11 @@ Agent Foreman 是一个 Codex 技能，帮你在处理大任务时节省更强�
 
 主代理使用你在当前对话中选定的模型。随附的[执行代理配置](.codex/agents/agent_foreman_executor.toml)使用 **GPT-6 Luna**。子代理的推理强度建议设为 **extra high**。
 
+## 从 GitHub 安装
+
+1. **安装技能。** 在 Codex 中，让 `$skill-installer` 把 [GitHub 上的 `agent-foreman/` 文件夹](https://github.com/yarinka-yyy/agent_foreman/tree/main/agent-foreman)安装到 `~/.agents/skills/`。
+2. **安装执行代理配置。** 下载 [`agent_foreman_executor.toml`](.codex/agents/agent_foreman_executor.toml)。要在所有项目中使用，请保存到 `~/.codex/agents/`。只在一个项目中使用时，请保存到该项目的 `.codex/agents/`。
+
 ## 怎么用
 
 1. 调用 `$agent-foreman`，说说你想做什么。比如 `做一个记账应用`。
